@@ -40,7 +40,7 @@ This is a simple skeleton of an OnePageInventoryWrapper on Spigot:
 ```java
 public class SkeletonWrapper extends SpigotOnePageInventoryWrapper {
     
-    private static final ConfigWrapper CONFIG = ConfigFactory.create("plugin-name-goes-here", SkeletonWrapper.class);
+    private static final ConfigWrapper CONFIG = ConfigFactory.create("plugin-name-goes-here", SkeletonWrapper.class, SpigotConfig.class);
     
     public SkeletonWrapper(final Player player) {
         super(player, CONFIG);
