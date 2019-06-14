@@ -17,17 +17,17 @@ final LocalizedHologram hologram = LocalizedHolograms.createBuilder(messageConfi
 This is a very basic use case. You can append lines while building the hologram:
 ```java
 final LocalizedHologram hologram = LocalizedHolograms.createBuilder(messageConfig)
-                .appendLine("messages.welcome", "Willkommen")
+                .appendLine("messages.welcome", "Welcome")
                 .appendLine(new ItemStack(Material.WOOD_AXE))
-                .appendLine("messages.test", "Ein Text!")
+                .appendLine("messages.test", "A Text!")
                 .build();
 ```
 This is also a very basic use case. Sometimes you need to add placeholders to fill in some player dependent values:
 ```java
 final LocalizedHologram hologram = LocalizedHolograms.createBuilder(messageConfig)
-                .appendLine("messages.welcome", "Willkommen, &9%player%", (p) -> new String[] {"%player%", p.getName()})
+                .appendLine("messages.welcome", "Welcome, &9%player%", (p) -> new String[] {"%player%", p.getName()})
                 .appendLine(new ItemStack(Material.WOOD_AXE))
-                .appendLine("messages.test", "Ein Text!")
+                .appendLine("messages.test", "A Text!")
                 .build();
 ```
 Please note that everytime when you append a line using the appendLine method, a full rebuild of the hologram is being performed. To avoid this, use `hologram.getLines().add(...)` instead.
@@ -36,7 +36,7 @@ If you only need simple holograms, then you can use `final Hologram hologram = H
 ## Restrict view
 You can hide the hologram for some players. Everything you need to do is the following:
 ```java
-final Player toHide = Bukkit.getPlayer("Erdmannboy");
+final Player toHide = Bukkit.getPlayer("Exceptionflug");
 hologram.despawnFor(toHide);
 ```
 **NOTE:** Then a full respawn of the hologram is performed, all players will see the hologram again. To cancel this, simply cancel the HologramLineShowEvent for that player.
